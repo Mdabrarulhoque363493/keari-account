@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KEARI Accounts</title>
+</head>
+<body>
+  <h2>KEARI Tours & Services Ltd</h2>
+
+  <h3>Income</h3>
+  <input id="income" placeholder="Income amount">
+  <button onclick="addIncome()">Add</button>
+
+  <h3>Expense</h3>
+  <input id="expense" placeholder="Expense amount">
+  <button onclick="addExpense()">Add</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    function addIncome() {
+      let val = Number(document.getElementById("income").value);
+      totalIncome += val;
+      show();
+    }
+
+    function addExpense() {
+      let val = Number(document.getElementById("expense").value);
+      totalExpense += val;
+      show();
+    }
+
+    function show() {
+      let balance = totalIncome - totalExpense;
+      document.getElementById("result").innerText =
+        "Balance: " + balance;
+    }
+  </script>
+</body>
+</html>
